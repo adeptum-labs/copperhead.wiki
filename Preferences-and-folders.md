@@ -37,17 +37,27 @@ theme, opening a project. It looks something like this:
 - **`split`** is the share of the window's width, in percent, that goes to the tool pane; the emulator gets the
   rest.
 - **`bottom`** is the height of the timeline in pixels.
-- **`tools`** holds programs you've picked yourself in Edit → Preferences…. A program named here is used as is,
-  without any checks, so this is the place to point Copperhead at your own vasm build.
+- **`tools`** holds the absolute paths of programs you've picked yourself in Edit → Preferences…, under `vasm`
+  and `shrinkler`. A program named here wins over everything else, so this is the place to point Copperhead at
+  your own vasm build.
 - **`trustedVasm`** is the hash of a vasm archive you accepted after it changed upstream. See
   [The toolchain](The-toolchain) for why that happens.
-- **`recent`** lists the projects you've opened lately, the newest first. The welcome screen reads it.
+- **`recent`** lists up to eight projects you've opened lately, the newest first. The studio reopens the first
+  one that still opens when it starts, and the welcome screen and File → Open recent list them all.
 
-You can edit the file by hand while Copperhead isn't running. It's ordinary JSON.
+Most of this you can also set in Edit → Preferences… (`Ctrl+,`): the theme and the paths to vasm and Shrinkler.
+Leave a path empty and Copperhead fetches and compiles the version it pins. You can edit the file by hand too,
+while Copperhead isn't running. It's ordinary JSON.
 
 ## It won't eat your settings
 
 The file is written whole to a temporary file and then moved into place, so a crash or a full disk can't leave
 it half written. If it ever does turn out unreadable (a stray edit, say), Copperhead moves it aside to
 `preferences.json.bak`, starts from the defaults and tells you so on the status bar. Your old settings are still
-there in the backup if you want to fish something out.
+there in the backup if you want to fish something out. If a backup is already there, the next ones become
+`preferences.json.bak.1` up to `.bak.5`, so nothing is overwritten in a hurry.
+
+## Logging
+
+Copperhead logs to standard output only; there's no log file. If something misbehaves, start it from a terminal
+(`/opt/copperhead/bin/Copperhead` for the installed packages) and you'll see everything it has to say.
