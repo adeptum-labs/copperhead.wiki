@@ -9,7 +9,8 @@ Copperhead leans on two well-loved tools from the Amiga scene to turn your sourc
 
 Neither one is bundled. Instead, the first time you build a disk Copperhead fetches their sources, checks them,
 compiles them with your system's C compilers and keeps the results for every build after that. It sounds like a lot,
-but both are small C programs and you'll only ever sit through it once.
+but both are small C programs: on an ordinary desktop the whole first build, fetching and compiling included, is
+done in well under half a minute. After that a build takes about a second.
 
 ## What gets fetched
 
@@ -49,7 +50,8 @@ Copperhead never runs `sudo` itself. That's your call to make.
 
 When a build needs vasm or Shrinkler, Copperhead looks in this order and takes the first one it finds:
 
-1. A program you picked yourself in Edit → Preferences…. It's used as is, no questions asked.
+1. A program you picked yourself in Edit → Preferences…, as long as it's still there and runnable. Its hash isn't
+   checked; you picked it, after all.
 2. The one in the tool store with the pinned hash.
 3. For vasm only, the one in the tool store with a hash you've accepted (more on that below).
 4. `vasmm68k_mot` or `Shrinkler` on your `PATH`.
